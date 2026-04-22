@@ -1,55 +1,91 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-// use App\Http\Controllers\HelloController;
-use App\Http\Controllers\EquationController;
-use App\Http\Controllers\CarController;
-use App\Http\Controllers\RestaurantController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\TypeProductController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\OrderController;
 
+/*
+|--------------------------------------------------------------------------
+| DỰ ÁN CŨ: BANHANG (Dùng để nộp bài)
+|--------------------------------------------------------------------------
+*/
+Route::get('/', [PageController::class, 'getIndex'])->name('trang-chu');
+Route::get('index', [PageController::class, 'getIndex']);
+Route::get('tat-ca-san-pham', [PageController::class, 'getAllProducts'])->name('tatcasanpham');
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('loai-san-pham/{type}', [PageController::class, 'getProductType'])->name('loaisanpham');
+Route::get('chi-tiet-san-pham/{id}', [PageController::class, 'getProductDetail'])->name('chitietsanpham');
+Route::get('lien-he', [PageController::class, 'getContact'])->name('lienhe');
+Route::get('gioi-thieu', [PageController::class, 'getAbout'])->name('gioithieu');
+Route::get('search', [PageController::class, 'getSearch'])->name('search');
+
+// Giỏ hàng dự án cũ
+Route::post('them-vao-gio/{id}', [PageController::class, 'addToCart'])->name('them-vao-gio');
+Route::get('gio-hang', [PageController::class, 'getCart'])->name('gio-hang');
+Route::get('xoa-san-pham/{id}', [PageController::class, 'removeFromCart'])->name('xoa-san-pham');
+Route::get('cap-nhat-gio-hang/{id}/{qty}', [PageController::class, 'updateCart'])->name('cap-nhat-gio-hang');
+Route::get('dat-hang', [PageController::class, 'getCheckout'])->name('dat-hang');
+Route::post('dat-hang', [PageController::class, 'postCheckout'])->name('post-dat-hang');
+
+// Auth dự án cũ
+Route::get('dang-nhap', [PageController::class, 'getLogin'])->name('login');
+Route::post('dang-nhap', [PageController::class, 'postLogin']);
+Route::get('dang-ky', [PageController::class, 'getSignup'])->name('signup');
+Route::post('dang-ky', [PageController::class, 'postSignup']);
+Route::get('dang-xuat', [PageController::class, 'getLogout'])->name('logout');
+
+// Admin dự án cũ
+Route::group(['prefix' => 'admin'], function() {
+    Route::get('login', [AdminController::class, 'getLogin'])->name('admin-login');
+    Route::post('login', [AdminController::class, 'postLogin']);
+    Route::get('logout', [AdminController::class, 'getLogout'])->name('admin-logout');
+    Route::get('dashboard', [AdminController::class, 'getDashboard'])->name('admin-dashboard')->middleware('auth');
+    
+    Route::resource('typeproduct', TypeProductController::class);
+    Route::resource('product', ProductController::class);
+    Route::resource('user', UserController::class);
+    Route::resource('order', OrderController::class);
 });
 
-Route::get('/hello', function () {
-    return view('hello');
+
+/*
+|--------------------------------------------------------------------------
+| DỰ ÁN MỚI: PC STORE (Tạm thời chuyển sang prefix /pc-store)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('pc-store')->group(function() {
+    Route::get('/', [\App\Http\Controllers\FrontendController::class, 'index'])->name('pc.home');
+    Route::get('/san-pham/{slug}', [\App\Http\Controllers\FrontendController::class, 'productDetail'])->name('pc.product.detail');
+    Route::get('/danh-muc/{slug}', [\App\Http\Controllers\FrontendController::class, 'category'])->name('pc.category.show');
+    Route::get('/tim-kiem', [\App\Http\Controllers\FrontendController::class, 'search'])->name('pc.search');
+    
+    Route::get('/lien-he', [\App\Http\Controllers\FrontendController::class, 'getContact'])->name('pc.contact');
+    Route::post('/lien-he', [\App\Http\Controllers\FrontendController::class, 'postContact']);
+
+    // Giỏ hàng PC Store
+    Route::prefix('gio-hang')->name('pc.cart.')->group(function() {
+        Route::get('/', [\App\Http\Controllers\CartController::class, 'index'])->name('index');
+        Route::post('/them/{id}', [\App\Http\Controllers\CartController::class, 'add'])->name('add');
+    });
+
+    // Auth & Profile PC Store
+    Route::get('/dang-nhap', [\App\Http\Controllers\AuthPCController::class, 'getLogin'])->name('pc.login');
+    Route::post('/dang-nhap', [\App\Http\Controllers\AuthPCController::class, 'postLogin']);
+    
+    Route::middleware('auth')->group(function() {
+        Route::get('/lich-su-don-hang', [\App\Http\Controllers\FrontendController::class, 'getOrderHistory'])->name('pc.order_history');
+        Route::get('/tai-khoan', [\App\Http\Controllers\FrontendController::class, 'getProfile'])->name('pc.profile');
+    });
 });
 
-// Route::get('/hello2', [HelloController::class, 'showHello']);
-
-Route::get('/b4', [EquationController::class, 'index']);
-Route::post('/b4', [EquationController::class, 'solve'])->name('solve.equation');
-
-Route::resource('cars', CarController::class);
-Route::resource('restaurants', RestaurantController::class)->only(['index', 'create', 'store', 'show']);
-
-Route::get('/add-2-cars', function () {
-    // Nếu sản phẩm đã tồn tại, ta sẽ cập nhật ảnh cho chúng
-    $sh = \App\Models\Car::where('model', 'Honda SH 150i')->first();
-    $shImg = 'https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg';
-    if ($sh) {
-        $sh->update(['image' => $shImg]);
-    } else {
-        \App\Models\Car::create([
-            'description' => 'Mẫu xe tay ga cao cấp, thiết kế thanh lịch', 
-            'model' => 'Honda SH 150i', 
-            'produced_on' => '2023-05-10',
-            'image' => $shImg
-        ]);
-    }
-
-    $porsche = \App\Models\Car::where('model', 'Porsche Macan')->first();
-    $porscheImg = 'https://images.pexels.com/photos/3729464/pexels-photo-3729464.jpeg';
-    if ($porsche) {
-        $porsche->update(['image' => $porscheImg]);
-    } else {
-        \App\Models\Car::create([
-            'description' => 'Xe hơi thể thao gầm cao, nội thất sang trọng', 
-            'model' => 'Porsche Macan', 
-            'produced_on' => '2024-01-20',
-            'image' => $porscheImg
-        ]);
-    }
-
-    return 'Đã cập nhật ảnh thành công cho 2 sản phẩm!';
+// Admin PC Store (Giữ nguyên prefix pc-admin)
+Route::prefix('pc-admin')->name('pc_admin.')->middleware('admin')->group(function() {
+    Route::get('/', [\App\Http\Controllers\AdminPC\DashboardController::class, 'index'])->name('dashboard');
+    Route::resource('categories', \App\Http\Controllers\AdminPC\CategoryController::class);
+    Route::resource('products', \App\Http\Controllers\AdminPC\ProductController::class);
+    Route::resource('orders', \App\Http\Controllers\AdminPC\OrderController::class);
 });

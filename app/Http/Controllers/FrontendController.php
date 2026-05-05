@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Slide;
+use App\Models\Banner;
 use App\Models\Contact;
 use App\Models\Order;
 use Illuminate\Support\Facades\Auth;
@@ -20,9 +21,22 @@ class FrontendController extends Controller
         $promo_products = Product::where('status', 1)->where('promo_price', '>', 0)->orderBy('id', 'desc')->take(8)->get();
         $recommended_products = Product::where('status', 1)->where('hot', 1)->orderBy('updated_at', 'desc')->take(8)->get();
         $all_products = Product::where('status', 1)->paginate(12);
-        $slides = Slide::where('status', 1)->get();
+        
+        $main_sliders = Banner::where('status', 1)->where('position', 'main_slider')->orderBy('id', 'desc')->get();
+        $mini_banners = Banner::where('status', 1)->where('position', 'mini_banner')->orderBy('id', 'desc')->take(4)->get();
+        $right_banners = Banner::where('status', 1)->where('position', 'right_banner')->orderBy('id', 'desc')->take(2)->get();
+        
+        $side_left = Banner::where('status', 1)->where('position', 'side_left')->orderBy('id', 'desc')->first();
+        $side_right = Banner::where('status', 1)->where('position', 'side_right')->orderBy('id', 'desc')->first();
 
-        return view('pc_store.home', compact('categories', 'new_products', 'promo_products', 'recommended_products', 'all_products', 'slides'));
+        return view('pc_store.home', compact('categories', 'new_products', 'promo_products', 'recommended_products', 'all_products', 'main_sliders', 'mini_banners', 'right_banners', 'side_left', 'side_right'));
+    }
+
+    public function allProducts()
+    {
+        $categories = Category::where('status', 1)->get();
+        $products = Product::where('status', 1)->paginate(20);
+        return view('pc_store.all_products', compact('categories', 'products'));
     }
 
     public function category($slug)
@@ -82,6 +96,50 @@ class FrontendController extends Controller
         // Lấy các đơn hàng của user hiện tại qua email
         $orders = Order::where('email', Auth::user()->email)->orderBy('id', 'desc')->get();
         return view('pc_store.auth.order_history', compact('categories', 'orders'));
+    }
+
+    public function getTrackOrder()
+    {
+        $categories = Category::where('status', 1)->get();
+        return view('pc_store.track_order', compact('categories'));
+    }
+
+    public function postTrackOrder(Request $request)
+    {
+        $request->validate([
+            'order_id' => 'required',
+            'phone' => 'required'
+        ]);
+
+        $orderIdInput = strtoupper($request->order_id);
+        // Loại bỏ dấu #, chữ ORD, dấu gạch ngang để lấy số ID cuối cùng
+        $orderId = str_replace(['#', 'ORD', '-'], '', $orderIdInput);
+        $orderId = (int)$orderId;
+
+        $order = Order::with('details.product')
+                    ->where('id', $orderId)
+                    ->where('phone', $request->phone)
+                    ->first();
+
+        if (!$order) {
+            return redirect()->back()->with('error', 'Không tìm thấy đơn hàng phù hợp với thông tin bạn cung cấp.');
+        }
+
+        $categories = Category::where('status', 1)->get();
+        return view('pc_store.order_detail', compact('categories', 'order'));
+    }
+
+    public function getOrderDetail($id)
+    {
+        $order = Order::with('details.product')->findOrFail($id);
+        
+        // Kiểm tra quyền (nếu đơn hàng có user_id thì phải đúng user đang đăng nhập mới xem được)
+        if ($order->user_id && $order->user_id != auth()->id()) {
+            return redirect()->route('home')->with('error', 'Bạn không có quyền xem đơn hàng này.');
+        }
+
+        $categories = Category::where('status', 1)->get();
+        return view('pc_store.order_detail', compact('categories', 'order'));
     }
 
     // Hồ sơ cá nhân

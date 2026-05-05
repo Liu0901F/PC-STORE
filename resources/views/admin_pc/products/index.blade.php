@@ -33,7 +33,8 @@
                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.02);">
                     <td style="padding: 16px;">
                         @if($pd->image)
-                            <img src="{{ asset('images/'.$pd->image) }}" alt="" style="width: 60px; height: 60px; border-radius: 4px; object-fit: cover; background: #fff;">
+                            @php $pImg = Str::startsWith($pd->image, ['http://', 'https://']) ? $pd->image : asset('images/'.$pd->image); @endphp
+                            <img src="{{ $pImg }}" alt="" style="width: 60px; height: 60px; border-radius: 4px; object-fit: cover; background: #fff;">
                         @else
                             <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.05); border-radius: 4px; display:flex; align-items:center; justify-content:center; color: var(--text-muted);"><i class="fa-solid fa-image"></i></div>
                         @endif

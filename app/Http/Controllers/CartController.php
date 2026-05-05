@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Setting;
 use Illuminate\Support\Facades\Session;
 
 class CartController extends Controller
@@ -15,7 +16,8 @@ class CartController extends Controller
         foreach($cart as $item) {
             $total += $item['price'] * $item['quantity'];
         }
-        return view('pc_store.cart', compact('cart', 'total'));
+        $shipping_fee = (int)Setting::get('shipping_fee', 30000);
+        return view('pc_store.cart', compact('cart', 'total', 'shipping_fee'));
     }
 
     public function add(Request $request, $id)
@@ -37,7 +39,7 @@ class CartController extends Controller
         }
 
         Session::put('cart', $cart);
-        return redirect()->route('cart.index')->with('success', 'Đã thêm sản phẩm vào giỏ hàng!');
+        return back()->with('success', 'Đã thêm sản phẩm "' . $product->name . '" vào giỏ hàng thành công!');
     }
 
     public function update(Request $request, $id)

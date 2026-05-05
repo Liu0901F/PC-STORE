@@ -3,30 +3,62 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Bill;
-use App\Models\BillDetail;
 
 class OrderController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
-        $orders = Bill::with('customer')->orderBy('created_at', 'desc')->get();
-        return view('admin.order.list', compact('orders'));
+        //
     }
 
-    public function show($id)
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
     {
-        $order = Bill::with(['customer', 'bill_detail.product'])->findOrFail($id);
-        return view('admin.order.detail', compact('order'));
+        //
     }
 
-    public function destroy($id)
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
     {
-        $order = Bill::findOrFail($id);
-        // Xóa chi tiết đơn hàng trước
-        BillDetail::where('id_bill', $id)->delete();
-        $order->delete();
-        
-        return redirect()->route('order.index')->with('success', 'Xóa đơn hàng thành công!');
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
     }
 }

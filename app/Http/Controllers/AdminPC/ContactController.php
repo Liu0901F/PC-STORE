@@ -5,6 +5,8 @@ namespace App\Http\Controllers\AdminPC;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Contact;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\ContactReply;
 
 class ContactController extends Controller
 {
@@ -34,7 +36,14 @@ class ContactController extends Controller
             'status' => 1, // Đã phản hồi
         ]);
 
-        return redirect()->route('pc_admin.contacts.index')->with('success', 'Đã lưu phản hồi và cập nhật trạng thái liên hệ thành công!');
+        // Gửi email phản hồi cho khách hàng
+        try {
+            Mail::to($contact->email)->send(new ContactReply($contact, $request->reply));
+        } catch (\Exception $e) {
+            \Log::error('Lỗi gửi email phản hồi liên hệ: ' . $e->getMessage());
+        }
+
+        return redirect()->route('pc_admin.contacts.index')->with('success', 'Đã gửi phản hồi và cập nhật trạng thái thành công!');
     }
 
     public function destroy($id)

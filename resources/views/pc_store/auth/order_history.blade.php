@@ -57,7 +57,7 @@
                             @endif
                         </td>
                         <td style="padding: 15px 12px; text-align: right;">
-                            <a href="#" style="color: var(--pv-blue); font-size: 13px; font-weight: 500;">Chi tiết</a>
+                            <a href="{{ route('pc.order_detail', $order->id) }}" style="color: var(--pv-blue); font-size: 13px; font-weight: 500;">Chi tiết</a>
                         </td>
                     </tr>
                     @endforeach

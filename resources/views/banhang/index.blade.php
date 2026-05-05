@@ -28,12 +28,6 @@
 	</div>
 	<div class="container">
 		<div id="content" class="space-top-none">
-			@if(Session::has('success'))
-				<div class="alert alert-success alert-dismissible" style="margin-top:20px; font-weight:bold; font-size:1.1em; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-					<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-					<i class="fa fa-check-circle"></i> {{Session::get('success')}}
-				</div>
-			@endif
 			<div class="main-content">
 				<div class="space60">&nbsp;</div>
 				<div class="row">
@@ -118,6 +112,12 @@
 								@endforeach
 							</div>
 						</div> <!-- .beta-products-list -->
+					</div>
+				</div> <!-- end section with sidebar and main content -->
+			</div> <!-- .main-content -->
+		</div> <!-- #content -->
+	</div> <!-- .container -->
+@endsection
 					</div>
 				</div> <!-- end section with sidebar and main content -->
 			</div> <!-- .main-content -->

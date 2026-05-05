@@ -9,22 +9,26 @@ class Product extends Model
 {
     use HasFactory;
 
-    // Chỉ định bảng nếu cần (Dự án cũ dùng bảng products)
-    protected $table = 'products';
-
     protected $fillable = [
+        'category_id',
         'name',
-        'id_type',
+        'slug',
         'description',
-        'unit_price',
-        'promotion_price',
+        'content',
+        'price',
+        'promo_price',
         'image',
-        'unit',
-        'new'
+        'status',
+        'hot',
     ];
 
-    public function type_products()
+    public function category()
     {
-        return $this->belongsTo(ProductType::class, 'id_type');
+        return $this->belongsTo(Category::class);
+    }
+
+    public function images()
+    {
+        return $this->hasMany(ProductImage::class);
     }
 }

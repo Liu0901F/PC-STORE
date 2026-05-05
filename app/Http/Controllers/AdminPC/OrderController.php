@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Order;
 use App\Models\OrderDetail;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\OrderStatusUpdated;
 
 class OrderController extends Controller
 {
@@ -46,6 +48,13 @@ class OrderController extends Controller
         $order = Order::findOrFail($id);
         $order->status = $status;
         $order->save();
+        
+        // Gửi email thông báo cho khách hàng về trạng thái mới
+        try {
+            Mail::to($order->email)->send(new OrderStatusUpdated($order));
+        } catch (\Exception $e) {
+            \Log::error('Lỗi gửi email cập nhật trạng thái: ' . $e->getMessage());
+        }
 
         return redirect()->back()->with('success', 'Cập nhật trạng thái đơn hàng thành công!');
     }

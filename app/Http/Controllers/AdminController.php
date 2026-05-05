@@ -52,11 +52,6 @@ class AdminController extends Controller
             Auth::logout();
             return redirect()->route('admin-login')->with('error', 'Bạn không có quyền truy cập trang này.');
         }
-
-        $total_products = \App\Models\Product::count();
-        $total_users = \App\Models\User::where('role', 0)->count();
-        $total_types = \App\Models\ProductType::count();
-
-        return view('admin.dashboard', compact('total_products', 'total_users', 'total_types'));
+        return view('admin.dashboard');
     }
 }

@@ -19,7 +19,7 @@ class AdminMiddleware
             return $next($request);
         }
 
-        // Nếu không phải Admin, chuyển hướng về trang chủ với thông báo lỗi
-        return redirect('/')->with('error', 'Bạn không có quyền truy cập vào khu vực Quản trị!');
+        // Nếu không phải Admin, chuyển hướng về trang đăng nhập Admin
+        return redirect()->route('admin.login')->with('error', 'Vui lòng đăng nhập để truy cập trang Quản trị.');
     }
 }

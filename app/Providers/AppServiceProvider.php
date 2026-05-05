@@ -4,9 +4,9 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
-
-use App\Models\ProductType;
+use App\Models\Category;
 use Illuminate\Support\Facades\View;
+use Illuminate\Pagination\Paginator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,11 +24,14 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Schema::defaultStringLength(191);
+        Paginator::useBootstrap();
 
-        // Chia sẻ dữ liệu loại sản phẩm cho toàn bộ View
+        // Chia sẻ danh mục sản phẩm PC Store cho toàn bộ View
         View::composer('*', function ($view) {
-            $type_product_header = ProductType::all();
-            $view->with('type_product_header', $type_product_header);
+            if (Schema::hasTable('categories')) {
+                $categories = Category::where('status', 1)->get();
+                $view->with('pc_categories', $categories);
+            }
         });
     }
 }

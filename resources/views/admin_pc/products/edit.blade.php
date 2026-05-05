@@ -37,7 +37,8 @@
                         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px;">
                             @foreach($product->images as $img)
                             <div style="position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
-                                <img src="{{ asset('images/gallery/'.$img->image) }}" style="width: 100%; height: 100px; object-fit: cover; background: #fff;">
+                                @php $gImg = Str::startsWith($img->image, ['http://', 'https://']) ? $img->image : asset('images/gallery/'.$img->image); @endphp
+                                <img src="{{ $gImg }}" style="width: 100%; height: 100px; object-fit: cover; background: #fff;">
                                 <a href="{{ route('pc_admin.products.delete_image', $img->id) }}" style="position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; background: rgba(239, 68, 68, 0.9); color: #fff; display: flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; font-size: 11px;" onclick="return confirm('Xóa ảnh này khỏi thư viện?')">
                                     <i class="fa-solid fa-times"></i>
                                 </a>

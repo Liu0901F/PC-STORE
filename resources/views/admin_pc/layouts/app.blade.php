@@ -215,6 +215,12 @@
         .badge-warning { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
         .badge-danger { background: rgba(244, 63, 94, 0.15); color: var(--danger); }
 
+        /* Pagination for Dark Theme */
+        .pagination { display: flex; list-style: none; padding: 0; margin: 0; gap: 8px; justify-content: flex-end; }
+        .page-item .page-link { display: flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 10px; background: rgba(30, 41, 59, 0.6); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s; cursor: pointer; }
+        .page-item .page-link:hover { background: rgba(56, 189, 248, 0.1); border-color: var(--primary-color); color: var(--text-main); }
+        .page-item.active .page-link { background: var(--primary-color); border-color: var(--primary-color); color: #fff; cursor: default; box-shadow: 0 0 10px rgba(56,189,248,0.3); }
+        .page-item.disabled .page-link { opacity: 0.5; cursor: not-allowed; }
     </style>
 </head>
 <body>
@@ -242,12 +248,24 @@
                 </a>
             </li>
             <li class="nav-item">
+                <a href="{{ route('pc_admin.banners.index') }}" class="nav-link {{ request()->routeIs('pc_admin.banners.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-images"></i> <span>Ảnh bìa (Banner)</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('pc_admin.chats.index') }}" class="nav-link {{ request()->routeIs('pc_admin.chats.*') ? 'active' : '' }}" style="position: relative;">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Chat hỗ trợ</span>
+                    <span id="admin-chat-badge" style="display:none; margin-left: auto; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 10px; min-width: 18px; text-align: center;"></span>
+                </a>
+            </li>
+            <li class="nav-item">
                 <a href="{{ route('pc_admin.categories.index') }}" class="nav-link {{ request()->routeIs('pc_admin.categories.*') ? 'active' : '' }}">
                     <i class="fa-solid fa-list"></i> <span>Loại Sản Phẩm</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{ route('pc_admin.users.index') }}" class="nav-link {{ request()->routeIs('pc_admin.users.*') ? 'active' : '' }}">
                     <i class="fa-solid fa-users"></i> <span>Khách hàng</span>
                 </a>
             </li>
@@ -256,10 +274,23 @@
                     <i class="fa-solid fa-envelope"></i> <span>Liên hệ khách hàng</span>
                 </a>
             </li>
+            <li class="nav-item">
+                <a href="{{ route('pc_admin.settings.coupons.index') }}" class="nav-link {{ request()->routeIs('pc_admin.settings.coupons.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-ticket"></i> <span>Mã giảm giá</span>
+                </a>
+            </li>
+            <li class="nav-item" style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;">
+                <a href="{{ route('pc_admin.settings.index') }}" class="nav-link {{ request()->routeIs('pc_admin.settings.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-gear"></i> <span>Cài đặt hệ thống</span>
+                </a>
+            </li>
         </ul>
-        <div style="padding: 20px;">
-            <a href="/" class="btn" style="width:100%; background:rgba(255,255,255,0.05); color:var(--text-muted); justify-content:center;">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i> Xem Website
+        <div style="padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+            <a href="/" target="_blank" class="btn" style="width:100%; background:rgba(255,255,255,0.05); color:var(--text-muted); justify-content:center;">
+                <i class="fa-solid fa-globe"></i> Xem Website
+            </a>
+            <a href="{{ route('admin.logout') }}" class="btn" style="width:100%; background:rgba(244, 63, 94, 0.1); color:#f43f5e; justify-content:center; border: 1px solid rgba(244, 63, 94, 0.2);">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
             </a>
         </div>
     </aside>
@@ -271,8 +302,11 @@
                 <h3 style="font-weight: 500; color: var(--text-muted)">Welcome Admin</h3>
             </div>
             <div class="user-profile">
-                <span style="font-size: 0.9rem;">Administrator</span>
-                <div class="user-avatar">A</div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.9rem; font-weight: 600;">{{ Auth::user()->name ?? 'Administrator' }}</div>
+                    <div style="font-size: 11px; color: var(--text-muted);">Quản trị viên</div>
+                </div>
+                <div class="user-avatar">{{ strtoupper(substr(Auth::user()->name ?? 'A', 0, 1)) }}</div>
             </div>
         </header>
 
@@ -281,5 +315,25 @@
         </main>
     </div>
 
+<script>
+    // Tự động cập nhật badge tin nhắn chưa đọc
+    function updateChatBadge() {
+        fetch('{{ route("pc_admin.chats.unread") }}')
+        .then(r => r.json())
+        .then(data => {
+            const badge = document.getElementById('admin-chat-badge');
+            if (badge) {
+                if (data.count > 0) {
+                    badge.textContent = data.count;
+                    badge.style.display = 'inline-block';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+        }).catch(() => {});
+    }
+    updateChatBadge();
+    setInterval(updateChatBadge, 10000);
+</script>
 </body>
 </html>

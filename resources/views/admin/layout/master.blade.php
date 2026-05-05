@@ -107,9 +107,6 @@
                                 </li>
                             </ul>
                         </li>
-                        <li>
-                            <a href="{{route('order.index')}}"><i class="fa fa-shopping-cart fa-fw"></i> Đơn hàng</a>
-                        </li>
                     </ul>
                 </div>
             </div>

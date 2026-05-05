@@ -15,6 +15,9 @@
     <div class="pv-product-grid">
         @foreach($results as $pd)
         <div class="pv-product-card">
+            <button type="button" onclick="addToWishlist({{ $pd->id }})" style="position: absolute; top: 10px; right: 10px; background: white; border: 1px solid #eee; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #cbd5e1; cursor: pointer; z-index: 10; transition: 0.2s;" onmouseover="this.style.color='#ef4444'; this.style.borderColor='#fca5a5';" onmouseout="this.style.color='#cbd5e1'; this.style.borderColor='#eee';">
+                <i class="fa-solid fa-heart"></i>
+            </button>
             @if($pd->promo_price > 0)
                 <span class="pv-discount">-{{ round(100 - ($pd->promo_price / $pd->price * 100)) }}%</span>
             @endif
@@ -48,7 +51,7 @@
 
     <!-- Phân trang -->
     <div style="margin-top: 30px;">
-        {{ $results->appends(['keyword' => $keyword])->links('pagination::bootstrap-4') }}
+        {{ $results->appends(['keyword' => $keyword])->links('pc_store.components.pagination') }}
     </div>
     @else
     <div style="text-align: center; padding: 60px; background: #fff; border-radius: 8px; box-shadow: var(--shadow-pv);">

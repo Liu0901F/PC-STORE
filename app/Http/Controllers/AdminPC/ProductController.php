@@ -8,9 +8,25 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\ProductImage;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
 
 class ProductController extends Controller
 {
+    public function __construct()
+    {
+        $this->ensureTableExists();
+    }
+
+    private function ensureTableExists()
+    {
+        if (Schema::hasTable('products') && !Schema::hasColumn('products', 'content')) {
+            Schema::table('products', function (Blueprint $table) {
+                $table->longText('content')->nullable()->after('description');
+            });
+        }
+    }
+
     public function index()
     {
         $products = Product::with('category')->orderBy('id', 'desc')->paginate(10);

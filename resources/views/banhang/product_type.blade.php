@@ -3,7 +3,7 @@
 <div class="inner-header">
     <div class="container">
         <div class="pull-left">
-            <h6 class="inner-title">Loại sản phẩm: {{ $loai->name ?? 'Tất cả' }}</h6>
+            <h6 class="inner-title">Sản phẩm</h6>
         </div>
         <div class="pull-right">
             <div class="beta-breadcrumb font-large">
@@ -20,53 +20,94 @@
             <div class="row">
                 <div class="col-sm-3">
                     <ul class="aside-menu">
-                        @foreach($type_product as $tp)
-                        <li class="{{ isset($loai) && $loai->id == $tp->id ? 'is-active' : '' }}">
-                            <a href="{{route('loaisanpham', $tp->id)}}">{{$tp->name}}</a>
-                        </li>
-                        @endforeach
+                        <li><a href="#">Typography</a></li>
+                        <li><a href="#">Buttons</a></li>
+                        <li><a href="#">Dividers</a></li>
+                        <li><a href="#">Columns</a></li>
+                        <li><a href="#">Icon box</a></li>
+                        <li><a href="#">Notifications</a></li>
+                        <li><a href="#">Progress bars and Skill meter</a></li>
+                        <li><a href="#">Tabs</a></li>
+                        <li><a href="#">Testimonial</a></li>
+                        <li><a href="#">Video</a></li>
+                        <li><a href="#">Social icons</a></li>
+                        <li><a href="#">Carousel sliders</a></li>
+                        <li><a href="#">Custom List</a></li>
+                        <li><a href="#">Image frames &amp; gallery</a></li>
+                        <li><a href="#">Google Maps</a></li>
+                        <li><a href="#">Accordion and Toggles</a></li>
+                        <li class="is-active"><a href="#">Custom callout box</a></li>
+                        <li><a href="#">Page section</a></li>
+                        <li><a href="#">Mini callout box</a></li>
+                        <li><a href="#">Content box</a></li>
+                        <li><a href="#">Computer sliders</a></li>
+                        <li><a href="#">Pricing &amp; Data tables</a></li>
+                        <li><a href="#">Process Builders</a></li>
                     </ul>
                 </div>
                 <div class="col-sm-9">
                     <div class="beta-products-list">
-                        <h4>Sản phẩm theo loại</h4>
+                        <h4>Sản phẩm mới</h4>
                         <div class="beta-products-details">
-                            <p class="pull-left">Tìm thấy {{count($sp_theoloai)}} sản phẩm</p>
+                            <p class="pull-left">Tìm thấy sản phẩm</p>
                             <div class="clearfix"></div>
                         </div>
 
                         <div class="row">
-                            @foreach($sp_theoloai as $sp)
-                            <div class="col-sm-4" style="margin-bottom: 30px;">
+                            <div class="col-sm-4">
                                 <div class="single-item">
-                                    @if($sp->promotion_price != 0)
-                                    <div class="ribbon-wrapper"><div class="ribbon sale">Sale</div></div>
-                                    @endif
                                     <div class="single-item-header">
-                                        <a href="{{route('chitietsanpham', $sp->id)}}"><img src="{{asset('source/source/image/product/'.$sp->image)}}" alt="" height="250px"></a>
+                                        <a href="#"><img src="{{asset('source/source/assets/dest/images/products/1.jpg')}}" alt=""></a>
                                     </div>
                                     <div class="single-item-body">
-                                        <p class="single-item-title">{{$sp->name}}</p>
-                                        <p class="single-item-price" style="font-size: 14px;">
-                                            @if($sp->promotion_price == 0)
-                                                <span class="flash-sale">{{number_format($sp->unit_price)}} đ</span>
-                                            @else
-                                                <span class="flash-del">{{number_format($sp->unit_price)}} đ</span>
-                                                <span class="flash-sale">{{number_format($sp->promotion_price)}} đ</span>
-                                            @endif
+                                        <p class="single-item-title">Sample Woman Top</p>
+                                        <p class="single-item-price">
+                                            <span>$34.55</span>
                                         </p>
                                     </div>
                                     <div class="single-item-caption">
-                                        <form action="{{route('them-vao-gio', $sp->id)}}" method="POST" style="display: inline;">
-                                            @csrf
-                                            <button type="submit" class="add-to-cart pull-left" style="border:none; background:none;"><i class="fa fa-shopping-cart"></i></button>
-                                        </form>
-                                        <a class="beta-btn primary" href="{{route('chitietsanpham', $sp->id)}}">Chi tiết <i class="fa fa-chevron-right"></i></a>
+                                        <a class="add-to-cart pull-left" href="#"><i class="fa fa-shopping-cart"></i></a>
+                                        <a class="beta-btn primary" href="#">Details <i class="fa fa-chevron-right"></i></a>
                                         <div class="clearfix"></div>
                                     </div>
                                 </div>
                             </div>
-                            @endforeach
+                            <div class="col-sm-4">
+                                <div class="single-item">
+                                    <div class="single-item-header">
+                                        <a href="#"><img src="{{asset('source/source/assets/dest/images/products/1.jpg')}}" alt=""></a>
+                                    </div>
+                                    <div class="single-item-body">
+                                        <p class="single-item-title">Sample Woman Top</p>
+                                        <p class="single-item-price">
+                                            <span>$34.55</span>
+                                        </p>
+                                    </div>
+                                    <div class="single-item-caption">
+                                        <a class="add-to-cart pull-left" href="#"><i class="fa fa-shopping-cart"></i></a>
+                                        <a class="beta-btn primary" href="#">Details <i class="fa fa-chevron-right"></i></a>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="single-item">
+                                    <div class="single-item-header">
+                                        <a href="#"><img src="{{asset('source/source/assets/dest/images/products/1.jpg')}}" alt=""></a>
+                                    </div>
+                                    <div class="single-item-body">
+                                        <p class="single-item-title">Sample Woman Top</p>
+                                        <p class="single-item-price">
+                                            <span>$34.55</span>
+                                        </p>
+                                    </div>
+                                    <div class="single-item-caption">
+                                        <a class="add-to-cart pull-left" href="#"><i class="fa fa-shopping-cart"></i></a>
+                                        <a class="beta-btn primary" href="#">Details <i class="fa fa-chevron-right"></i></a>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div> <!-- .beta-products-list -->
 
@@ -75,44 +116,64 @@
                     <div class="beta-products-list">
                         <h4>Sản phẩm khác</h4>
                         <div class="beta-products-details">
-                            <p class="pull-left">Gợi ý cho bạn</p>
+                            <p class="pull-left">Tìm thấy sản phẩm</p>
                             <div class="clearfix"></div>
                         </div>
                         <div class="row">
-                            @foreach($sp_khac as $sk)
-                            <div class="col-sm-4" style="margin-bottom: 30px;">
+                            <div class="col-sm-4">
                                 <div class="single-item">
-                                    @if($sk->promotion_price != 0)
-                                    <div class="ribbon-wrapper"><div class="ribbon sale">Sale</div></div>
-                                    @endif
                                     <div class="single-item-header">
-                                        <a href="{{route('chitietsanpham', $sk->id)}}"><img src="{{asset('source/source/image/product/'.$sk->image)}}" alt="" height="250px"></a>
+                                        <a href="#"><img src="{{asset('source/source/assets/dest/images/products/1.jpg')}}" alt=""></a>
                                     </div>
                                     <div class="single-item-body">
-                                        <p class="single-item-title">{{$sk->name}}</p>
-                                        <p class="single-item-price" style="font-size: 14px;">
-                                            @if($sk->promotion_price == 0)
-                                                <span class="flash-sale">{{number_format($sk->unit_price)}} đ</span>
-                                            @else
-                                                <span class="flash-del">{{number_format($sk->unit_price)}} đ</span>
-                                                <span class="flash-sale">{{number_format($sk->promotion_price)}} đ</span>
-                                            @endif
+                                        <p class="single-item-title">Sample Woman Top</p>
+                                        <p class="single-item-price">
+                                            <span>$34.55</span>
                                         </p>
                                     </div>
                                     <div class="single-item-caption">
-                                        <form action="{{route('them-vao-gio', $sk->id)}}" method="POST" style="display: inline;">
-                                            @csrf
-                                            <button type="submit" class="add-to-cart pull-left" style="border:none; background:none;"><i class="fa fa-shopping-cart"></i></button>
-                                        </form>
-                                        <a class="beta-btn primary" href="{{route('chitietsanpham', $sk->id)}}">Chi tiết <i class="fa fa-chevron-right"></i></a>
+                                        <a class="add-to-cart pull-left" href="#"><i class="fa fa-shopping-cart"></i></a>
+                                        <a class="beta-btn primary" href="#">Details <i class="fa fa-chevron-right"></i></a>
                                         <div class="clearfix"></div>
                                     </div>
                                 </div>
                             </div>
-                            @endforeach
-                        </div>
-                        <div class="row" style="text-align: center;">
-                            {{$sp_khac->links('pagination::bootstrap-4')}}
+                            <div class="col-sm-4">
+                                <div class="single-item">
+                                    <div class="single-item-header">
+                                        <a href="#"><img src="{{asset('source/source/assets/dest/images/products/1.jpg')}}" alt=""></a>
+                                    </div>
+                                    <div class="single-item-body">
+                                        <p class="single-item-title">Sample Woman Top</p>
+                                        <p class="single-item-price">
+                                            <span>$34.55</span>
+                                        </p>
+                                    </div>
+                                    <div class="single-item-caption">
+                                        <a class="add-to-cart pull-left" href="#"><i class="fa fa-shopping-cart"></i></a>
+                                        <a class="beta-btn primary" href="#">Details <i class="fa fa-chevron-right"></i></a>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="single-item">
+                                    <div class="single-item-header">
+                                        <a href="#"><img src="{{asset('source/source/assets/dest/images/products/1.jpg')}}" alt=""></a>
+                                    </div>
+                                    <div class="single-item-body">
+                                        <p class="single-item-title">Sample Woman Top</p>
+                                        <p class="single-item-price">
+                                            <span>$34.55</span>
+                                        </p>
+                                    </div>
+                                    <div class="single-item-caption">
+                                        <a class="add-to-cart pull-left" href="#"><i class="fa fa-shopping-cart"></i></a>
+                                        <a class="beta-btn primary" href="#">Details <i class="fa fa-chevron-right"></i></a>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="space40">&nbsp;</div>
                         

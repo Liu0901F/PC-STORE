@@ -92,11 +92,7 @@
 											<img width="25%" src="{{asset('source/source/image/product/'.$detail['item']->image)}}" alt="{{ $detail['item']->name }}" class="pull-left" style="object-fit:cover;max-height:80px;">
 											<div class="media-body">
 												<p class="font-large"><strong>{{$detail['item']->name}}</strong></p>
-												<span class="color-gray your-order-info">Số lượng: 
-													<a href="{{route('cap-nhat-gio-hang', [$id, $detail['qty'] - 1])}}" class="btn btn-xs btn-default"><i class="fa fa-minus"></i></a>
-													<span style="margin:0 5px; font-weight:bold;">{{$detail['qty']}}</span>
-													<a href="{{route('cap-nhat-gio-hang', [$id, $detail['qty'] + 1])}}" class="btn btn-xs btn-default"><i class="fa fa-plus"></i></a>
-												</span><br>
+												<span class="color-gray your-order-info">Số lượng: {{$detail['qty']}}</span><br>
 												<span class="color-gray your-order-info">
 													Đơn giá:
 													@if($detail['item']->promotion_price != 0)

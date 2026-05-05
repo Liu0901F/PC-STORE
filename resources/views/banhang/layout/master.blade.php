@@ -3,17 +3,17 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Laravel Cake Shop</title>
+	<title>Laravel </title>
 	<link href='http://fonts.googleapis.com/css?family=Dosis:300,400' rel='stylesheet' type='text/css'>
 	<link href='http://fonts.googleapis.com/css?family=Open+Sans:400,300' rel='stylesheet' type='text/css'>
 	<link rel="stylesheet" href="http://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css">
-	<link rel="stylesheet" href="{{asset('source/source/assets/dest/css/font-awesome.min.css')}}">
-	<link rel="stylesheet" href="{{asset('source/source/assets/dest/vendors/colorbox/example3/colorbox.css')}}">
-	<link rel="stylesheet" href="{{asset('source/source/assets/dest/rs-plugin/css/settings.css')}}">
-	<link rel="stylesheet" href="{{asset('source/source/assets/dest/rs-plugin/css/responsive.css')}}">
-	<link rel="stylesheet" title="style" href="{{asset('source/source/assets/dest/css/style.css')}}">
-	<link rel="stylesheet" href="{{asset('source/source/assets/dest/css/animate.css')}}">
-	<link rel="stylesheet" title="style" href="{{asset('source/source/assets/dest/css/huong-style.css')}}">
+	<link rel="stylesheet" href="source/source/assets/dest/css/font-awesome.min.css">
+	<link rel="stylesheet" href="source/source/assets/dest/vendors/colorbox/example3/colorbox.css">
+	<link rel="stylesheet" href="source/source/assets/dest/rs-plugin/css/settings.css">
+	<link rel="stylesheet" href="source/source/assets/dest/rs-plugin/css/responsive.css">
+	<link rel="stylesheet" title="style" href="source/source/assets/dest/css/style.css">
+	<link rel="stylesheet" href="source/source/assets/dest/css/animate.css">
+	<link rel="stylesheet" title="style" href="source/source/assets/dest/css/huong-style.css">
 </head>
 <body>
 
@@ -51,8 +51,8 @@
 				<div class="pull-right beta-components space-left ov">
 					<div class="space10">&nbsp;</div>
 					<div class="beta-comp">
-						<form role="search" method="get" id="searchform" action="{{route('search')}}">
-					        <input type="text" value="" name="key" id="s" placeholder="Nhập từ khóa..." />
+						<form role="search" method="get" id="searchform" action="/">
+					        <input type="text" value="" name="s" id="s" placeholder="Nhập từ khóa..." />
 					        <button class="fa fa-search" type="submit" id="searchsubmit"></button>
 						</form>
 					</div>
@@ -92,7 +92,7 @@
 								<div class="clearfix"></div>
 								<div class="center">
 									<div class="space10">&nbsp;</div>
-									<a href="{{route('gio-hang')}}" class="beta-btn primary text-center">Xem giỏ hàng <i class="fa fa-chevron-right"></i></a>
+									<a href="{{route('dat-hang')}}" class="beta-btn primary text-center">Đặt hàng <i class="fa fa-chevron-right"></i></a>
 								</div>
 							</div>
 						</div>
@@ -110,14 +110,11 @@
 				<nav class="main-menu">
 					<ul class="l-inline ov">
 						<li><a href="{{route('trang-chu')}}">Trang chủ</a></li>
-						<li><a href="{{route('tatcasanpham')}}">Tất cả bánh</a></li>
-						<li><a href="#">Loại sản phẩm</a>
+						<li><a href="#">Sản phẩm</a>
 							<ul class="sub-menu">
-								@if(isset($type_product_header))
-									@foreach($type_product_header as $tp)
-									<li><a href="{{route('loaisanpham', $tp->id)}}">{{$tp->name}}</a></li>
-									@endforeach
-								@endif
+								<li><a href="#">Bánh mặn</a></li>
+								<li><a href="#">Bánh ngọt</a></li>
+								<li><a href="#">Bánh kem</a></li>
 							</ul>
 						</li>
 						<li><a href="{{route('gioithieu')}}">Giới thiệu</a></li>
@@ -221,5 +218,7 @@
 		)
 	})
 	</script>
+</body>
+</html>
 </body>
 </html>
